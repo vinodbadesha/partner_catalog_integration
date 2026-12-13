@@ -163,7 +163,7 @@ Runtime-generated files such as the SQLite database and log files are excluded f
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/vinodbadesha/partner-catalog-integration.git
+git clone https://github.com/vinodbadesha/partner_catalog_integration
 ```
 
 ### 2. Navigate to the project directory
