@@ -29,6 +29,12 @@ def create_products_table(connection):
     connection.commit()
 
 def insert_product(connection, product):
+    existing_product = connection.execute("""
+        select 1 from products
+        where partner_id = ? and partner_product_id = ?
+    """,
+    (product["partner_id"], product["partner_product_id"])).fetchone()
+    
     values = (
         product["partner_id"],
         product["partner_product_id"],
@@ -45,13 +51,22 @@ def insert_product(connection, product):
                 partner_id, partner_product_id, product_name, description, category, price, image_url
             )
             values (?, ?, ?, ?, ?, ?, ?)
+
+            on conflict(partner_id, partner_product_id)
+            do update set
+                product_name = excluded.product_name,
+                description = excluded.description,
+                category = excluded.category,
+                price = excluded.price,
+                image_url = excluded.image_url
         """, values)
 
         connection.commit()
+
+        if existing_product:
+            return "updated"
         return "inserted"
     except sqlite3.IntegrityError as error:
-        if "UNIQUE constraint failed" in str(error):
-            return "already exists"
-
-        logger.exception("Database integrity error")
+        logger.exception(f"Database integrity error: {error}")
         return "integrity error"
+
