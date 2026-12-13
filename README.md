@@ -140,9 +140,10 @@ API failures are handled independently so that an unavailable partner does not n
 ## Project Structure
 
 ```text
-partner-catalog-integration/
+partner_catalog_integration/
 │
-├── main.py
+├── data/
+│   └── raw/
 │
 ├── src/
 │   ├── api_clients.py
@@ -151,7 +152,16 @@ partner-catalog-integration/
 │   ├── database.py
 │   └── logging_config.py
 │
+├── tests/
+│   ├── test_api.py
+│   └── test_database.py
+│
+├── .github/
+│   └── workflows/
+│       └── tests.yml
+│
 ├── .gitignore
+├── main.py
 ├── requirements.txt
 └── README.md
 ```
