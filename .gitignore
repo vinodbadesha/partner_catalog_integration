@@ -1,0 +1,24 @@
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+
+# Local database
+*.db
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Testing cache
+.pytest_cache/
+
+# macOS
+.DS_Store
